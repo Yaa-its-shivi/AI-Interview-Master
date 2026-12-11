@@ -1,0 +1,53 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    padding-inline: 1.5rem;
+    padding-block: 0.75rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-family: $font-stack;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease-in-out, opacity 0.2s ease-in-out, transform 0.1s ease-in-out;
+
+    &.primary-button {
+        background-color: $accent;
+        color: white;
+
+        &:hover:not(:disabled) {
+            background-color: color.adjust($accent, $lightness: -8%);
+        }
+    }
+
+    &.secondary-button {
+        background-color: transparent;
+        color: $text-primary;
+        border: 1px solid $border-color;
+        padding-block: 0.5rem;
+        padding-inline: 1rem;
+
+        &:hover:not(:disabled) {
+            border-color: $accent;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $accent-alt;
+        outline-offset: 2px;
+    }
+
+    &:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
